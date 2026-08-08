@@ -1,0 +1,946 @@
+/* ==========================================================================
+   Paw & Palette Studio — photo upload page
+   Watercolor pet-portrait brand · mobile-first · zero dependencies
+   ========================================================================== */
+
+/* ---------- Design tokens ---------- */
+
+:root {
+  /* Paper & ink */
+  --paper: #faf6ee;
+  --paper-deep: #f3ecdf;
+  --card: #fffdf8;
+  --ink: #33302b;
+  --ink-soft: #5f5a51;
+  --ink-faint: #8a8377;
+
+  /* Brand washes */
+  --terracotta: #c26b4a;
+  --terracotta-deep: #a85538;
+  --terracotta-wash: #f6e3d9;
+  --teal: #26635e;
+  --teal-deep: #1c4f4b;
+  --teal-wash: #dcebe7;
+  --gold-wash: #f2e7c9;
+
+  /* Feedback */
+  --success: #2e6b4f;
+  --success-wash: #e2f0e7;
+  --error: #a83a32;
+  --error-wash: #f9e4e1;
+
+  /* Type */
+  --font-display: "Fraunces", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Nunito Sans", "Segoe UI", -apple-system, Helvetica, Arial, sans-serif;
+
+  /* Shape & depth */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-blob: 62% 38% 56% 44% / 48% 56% 44% 52%;
+  --shadow-soft: 0 2px 6px rgba(51, 48, 43, 0.05), 0 12px 32px rgba(51, 48, 43, 0.08);
+  --shadow-lift: 0 4px 10px rgba(51, 48, 43, 0.07), 0 20px 48px rgba(51, 48, 43, 0.12);
+  --shadow-press: 0 1px 3px rgba(51, 48, 43, 0.1);
+
+  --wrap-max: 1080px;
+  --ease: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* ---------- Reset & base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* Soft watercolor washes bleeding in from the page edges */
+  background-image:
+    radial-gradient(48rem 34rem at 108% -6%, rgba(194, 107, 74, 0.1), transparent 62%),
+    radial-gradient(42rem 30rem at -12% 22%, rgba(38, 99, 94, 0.08), transparent 60%),
+    radial-gradient(36rem 28rem at 85% 82%, rgba(212, 175, 96, 0.09), transparent 58%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--teal);
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--terracotta-wash);
+  color: var(--terracotta-deep);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  padding: 1.1rem 0 0.9rem;
+  border-bottom: 1px solid rgba(51, 48, 43, 0.07);
+  background: rgba(250, 246, 238, 0.85);
+  backdrop-filter: blur(6px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--card);
+  background: linear-gradient(135deg, var(--terracotta), var(--terracotta-deep));
+  border-radius: var(--radius-blob);
+  box-shadow: var(--shadow-soft);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.header-note {
+  display: none;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  padding: 2.5rem 0 3rem;
+}
+
+.hero-inner {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: var(--teal-wash);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.1rem, 6.5vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.85rem;
+}
+
+.lede {
+  font-size: 1.06rem;
+  color: var(--ink-soft);
+  max-width: 34em;
+  margin-bottom: 1.75rem;
+}
+
+/* Steps */
+
+.steps {
+  list-style: none;
+  margin: 0 0 1.9rem;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.step-num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--terracotta-deep);
+  background: var(--terracotta-wash);
+  border-radius: var(--radius-blob);
+}
+
+.step-body h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.1rem;
+}
+
+.step-body p {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--card);
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--teal), var(--teal-deep));
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.hero-cta:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-press);
+}
+
+/* Hero artwork */
+
+.hero-art {
+  margin: 0;
+  justify-self: center;
+  max-width: 26rem;
+  width: 100%;
+}
+
+.hero-art-frame {
+  position: relative;
+  background: var(--card);
+  padding: 0.9rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lift);
+  transform: rotate(1.5deg);
+}
+
+/* Watercolor splash behind the frame */
+.hero-art-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1.4rem -1.1rem -1rem -1.6rem;
+  z-index: -1;
+  background:
+    radial-gradient(60% 55% at 30% 40%, rgba(194, 107, 74, 0.22), transparent 70%),
+    radial-gradient(55% 60% at 75% 65%, rgba(38, 99, 94, 0.16), transparent 72%);
+  border-radius: var(--radius-blob);
+  filter: blur(2px);
+}
+
+.hero-art-frame img {
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.hero-caption {
+  margin-top: 0.9rem;
+  text-align: center;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+
+/* ---------- Upload section ---------- */
+
+.upload-section {
+  padding: 1rem 0 3.5rem;
+}
+
+.upload-wrap {
+  display: grid;
+  gap: 2rem;
+}
+
+.upload-card {
+  background: var(--card);
+  border: 1px solid rgba(51, 48, 43, 0.06);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lift);
+  padding: 1.6rem 1.25rem 1.9rem;
+}
+
+.card-head {
+  margin-bottom: 1.4rem;
+}
+
+.card-head h2 {
+  font-size: clamp(1.5rem, 4.5vw, 1.9rem);
+  margin-bottom: 0.35rem;
+}
+
+.card-sub {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Dropzone ---------- */
+
+.dropzone {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 11rem;
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  background:
+    radial-gradient(120% 140% at 50% -20%, rgba(38, 99, 94, 0.05), transparent 60%),
+    var(--paper);
+  border: 2px dashed rgba(38, 99, 94, 0.4);
+  border-radius: var(--radius-md);
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.dropzone:hover {
+  border-color: var(--teal);
+  box-shadow: var(--shadow-soft);
+}
+
+.dropzone:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 3px;
+}
+
+/* Drag-over highlight — cover common class spellings the JS may use */
+.dropzone.is-dragover,
+.dropzone.dragover,
+.dropzone.drag-over,
+.dropzone.dragging {
+  border-color: var(--terracotta);
+  border-style: solid;
+  background-color: var(--terracotta-wash);
+  box-shadow: var(--shadow-lift);
+  transform: scale(1.01);
+}
+
+.dropzone-prompt {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  pointer-events: none;
+}
+
+.dropzone-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  margin-bottom: 0.4rem;
+  color: var(--teal);
+  background: var(--teal-wash);
+  border-radius: var(--radius-blob);
+}
+
+.dropzone-title {
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+
+.dropzone-title strong {
+  color: var(--teal-deep);
+}
+
+.dropzone-hint {
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+}
+
+/* Preview — hidden until a file is chosen */
+
+.preview-wrap {
+  display: none;
+  margin: 0;
+}
+
+#preview-image {
+  display: block;
+  width: 100%;
+  max-height: 20rem;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background: var(--paper-deep);
+  box-shadow: var(--shadow-soft);
+}
+
+.preview-note {
+  margin-top: 0.7rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* State: file chosen */
+
+#dropzone.has-file {
+  padding: 0.8rem;
+  cursor: pointer;
+  border-style: solid;
+  border-color: var(--teal);
+  background: var(--card);
+}
+
+#dropzone.has-file .dropzone-prompt {
+  display: none;
+}
+
+#dropzone.has-file .preview-wrap {
+  display: block;
+}
+
+/* ---------- Photo tips ---------- */
+
+.photo-tips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.6rem;
+  margin: 0.9rem 0 1.5rem;
+  padding: 0;
+}
+
+.photo-tips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--paper-deep);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+
+/* ---------- Form fields ---------- */
+
+.field-grid {
+  display: grid;
+  gap: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.req {
+  color: var(--terracotta);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--ink-faint);
+  font-size: 0.82rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid rgba(51, 48, 43, 0.16);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--ink-faint);
+  opacity: 1;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: rgba(51, 48, 43, 0.3);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--teal);
+  background: var(--card);
+  box-shadow: 0 0 0 3px rgba(38, 99, 94, 0.15);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
+/* Custom select chrome */
+
+.select-wrap {
+  position: relative;
+}
+
+.select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.6rem;
+  cursor: pointer;
+}
+
+.select-caret {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+
+/* Invalid fields — supports JS-added classes and native/aria hooks */
+
+.field input.is-invalid,
+.field textarea.is-invalid,
+.field select.is-invalid,
+.field input.invalid,
+.field textarea.invalid,
+.field select.invalid,
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field input:user-invalid,
+.field textarea:user-invalid,
+.field select:user-invalid {
+  border-color: var(--error);
+  background: var(--error-wash);
+}
+
+.field .field-error,
+.field .error-message {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--error);
+}
+
+/* ---------- Submit button ---------- */
+
+.submit-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  font: inherit;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--card);
+  background: linear-gradient(135deg, var(--terracotta), var(--terracotta-deep));
+  border: none;
+  border-radius: 999px;
+  padding: 0.95rem 1.5rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-press);
+}
+
+.submit-btn:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.submit-btn:disabled,
+.submit-btn[aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-press);
+}
+
+.btn-spinner {
+  display: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2.5px solid rgba(255, 253, 248, 0.4);
+  border-top-color: var(--card);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.btn-label-uploading {
+  display: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* State: uploading — works with `is-uploading` on <body>, the form, or the button */
+
+.is-uploading #submit-btn,
+#submit-btn.is-uploading {
+  pointer-events: none;
+  opacity: 0.85;
+  transform: none;
+  box-shadow: var(--shadow-press);
+}
+
+.is-uploading #submit-btn .btn-spinner,
+#submit-btn.is-uploading .btn-spinner {
+  display: inline-block;
+}
+
+.is-uploading #submit-btn .btn-label,
+#submit-btn.is-uploading .btn-label {
+  display: none;
+}
+
+.is-uploading #submit-btn .btn-label-uploading,
+#submit-btn.is-uploading .btn-label-uploading {
+  display: inline;
+}
+
+.is-uploading #dropzone {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* ---------- Status area ---------- */
+
+.form-status {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  background: var(--teal-wash);
+  color: var(--teal-deep);
+}
+
+.form-status:empty {
+  display: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* State: error — `is-error` on <body>, the form, or the status element itself */
+
+.is-error #form-status,
+#form-status.is-error,
+#form-status.error {
+  background: var(--error-wash);
+  color: var(--error);
+  border: 1px solid rgba(168, 58, 50, 0.25);
+}
+
+/* State: success */
+
+.is-success #form-status,
+#form-status.is-success,
+#form-status.success {
+  background: var(--success-wash);
+  color: var(--success);
+  border: 1px solid rgba(46, 107, 79, 0.25);
+}
+
+/* ---------- Success panel ---------- */
+
+.success-panel {
+  display: none;
+  text-align: center;
+  padding: 1.5rem 1rem 0.75rem;
+}
+
+.success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 1rem;
+  color: var(--card);
+  background: linear-gradient(135deg, var(--success), var(--teal-deep));
+  border-radius: var(--radius-blob);
+  box-shadow: var(--shadow-soft);
+}
+
+.success-panel h3 {
+  font-size: 1.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.success-panel p {
+  color: var(--ink-soft);
+  max-width: 30em;
+  margin-inline: auto;
+}
+
+/* When submission succeeds: reveal the panel, retire the form fields */
+
+.is-success .success-panel {
+  display: block;
+  animation: rise-in 0.45s var(--ease) both;
+}
+
+.is-success .form-fields {
+  display: none;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Privacy note ---------- */
+
+.privacy-note {
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+/* ---------- Assurances ---------- */
+
+.assurances {
+  display: grid;
+  gap: 1rem;
+}
+
+.assurance {
+  background: var(--card);
+  border: 1px solid rgba(51, 48, 43, 0.06);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: 1.2rem 1.25rem;
+}
+
+.assurance-icon {
+  display: inline-block;
+  font-size: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.assurance h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.assurance p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid rgba(51, 48, 43, 0.07);
+  padding: 1.75rem 0 2.25rem;
+  background: var(--paper-deep);
+}
+
+.footer-inner {
+  display: grid;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.footer-note {
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Responsive — tablet & up
+   ========================================================================== */
+
+@media (min-width: 640px) {
+  .wrap {
+    padding-inline: 2rem;
+  }
+
+  .header-note {
+    display: block;
+  }
+
+  .upload-card {
+    padding: 2.25rem 2.25rem 2.5rem;
+  }
+
+  .field-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem 1.1rem;
+  }
+
+  .field-full {
+    grid-column: 1 / -1;
+  }
+
+  .submit-btn {
+    width: auto;
+    min-width: 16rem;
+    margin-inline: auto;
+  }
+
+  .assurances {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding: 4rem 0 4.5rem;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 3.5rem;
+  }
+
+  .hero-art {
+    max-width: 100%;
+  }
+
+  .upload-wrap {
+    gap: 2.5rem;
+  }
+}
+
+/* ---------- Motion preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .btn-spinner {
+    animation: none;
+    border-top-color: rgba(255, 253, 248, 0.4);
+  }
+}

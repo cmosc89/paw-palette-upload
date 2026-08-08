@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
+  <title>Upload Your Pet's Photo — Paw &amp; Palette Studio</title>
+  <meta name="description" content="You've ordered your custom canvas — now upload your pet's photo so our artists can paint their watercolor portrait." />
+  <meta name="theme-color" content="#faf6ee" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Paw &amp; Palette Studio — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" focusable="false" aria-hidden="true">
+            <ellipse cx="10.2" cy="9.4" rx="3.1" ry="4.1" transform="rotate(-18 10.2 9.4)" />
+            <ellipse cx="21.8" cy="9.4" rx="3.1" ry="4.1" transform="rotate(18 21.8 9.4)" />
+            <ellipse cx="4.6" cy="16.4" rx="2.6" ry="3.4" transform="rotate(-38 4.6 16.4)" />
+            <ellipse cx="27.4" cy="16.4" rx="2.6" ry="3.4" transform="rotate(38 27.4 16.4)" />
+            <path d="M16 15c3.9 0 7.6 3 8.5 6.7.6 2.6-1 5-3.7 5-1.8 0-3-1-4.8-1s-3 1-4.8 1c-2.7 0-4.3-2.4-3.7-5C8.4 18 12.1 15 16 15z" />
+          </svg>
+        </span>
+        <span class="brand-name">Paw &amp; Palette</span>
+      </a>
+      <p class="header-note">Custom watercolor pet portraits</p>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Final step · Photo upload</p>
+          <h1 id="hero-heading">Send us your pet&rsquo;s photo</h1>
+          <p class="lede">
+            Your canvas is ordered — now the fun part. Share your favorite photo
+            and our studio will hand-craft it into a gallery-worthy watercolor
+            portrait, printed on your canvas and shipped to your door.
+          </p>
+
+          <ol class="steps" aria-label="How it works">
+            <li class="step">
+              <span class="step-num" aria-hidden="true">1</span>
+              <div class="step-body">
+                <h3>Upload a photo</h3>
+                <p>A clear, well-lit shot at eye level works best.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">2</span>
+              <div class="step-body">
+                <h3>We paint your portrait</h3>
+                <p>Our artists transform it in your chosen style.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">3</span>
+              <div class="step-body">
+                <h3>Printed &amp; shipped</h3>
+                <p>Your portrait arrives on premium gallery canvas.</p>
+              </div>
+            </li>
+          </ol>
+
+          <a class="hero-cta" href="#upload">Upload your photo
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M8 3v10M4 9l4 4 4-4" />
+            </svg>
+          </a>
+        </div>
+
+        <figure class="hero-art">
+          <div class="hero-art-frame">
+            <img
+              src="assets/hero-demo.png"
+              alt="Finished watercolor portrait of a golden retriever, painted in warm brushstrokes"
+              loading="eager"
+            />
+          </div>
+          <figcaption class="hero-caption">
+            <span aria-hidden="true">🖌️</span> &ldquo;Biscuit&rdquo; — watercolor on 16&times;20 gallery canvas
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ Upload ============ -->
+    <section class="upload-section" id="upload" aria-labelledby="upload-heading">
+      <div class="wrap upload-wrap">
+
+        <div class="upload-card">
+          <header class="card-head">
+            <h2 id="upload-heading">Your pet&rsquo;s photo</h2>
+            <p class="card-sub">
+              Have your order number handy — it&rsquo;s in your confirmation email.
+            </p>
+          </header>
+
+          <form id="upload-form" novalidate>
+
+            <div class="success-panel" role="status">
+              <span class="success-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M4 12.5l5 5L20 6.5" />
+                </svg>
+              </span>
+              <h3>Photo received — thank you!</h3>
+              <p>
+                Our artists have your photo and will begin your portrait shortly.
+                We&rsquo;ll email you if we need anything else. Keep an eye on
+                your inbox for a proof before printing.
+              </p>
+            </div>
+
+            <div class="form-fields">
+
+              <div id="dropzone" class="dropzone" role="button" tabindex="0"
+                   aria-label="Upload your pet's photo. Click to browse, or drag and drop an image here.">
+                <input type="file" id="file-input" name="photo" accept="image/*" class="visually-hidden" tabindex="-1" />
+
+                <div class="dropzone-prompt" aria-hidden="true">
+                  <span class="dropzone-icon">
+                    <svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                      <rect x="4" y="7" width="24" height="19" rx="3.5" />
+                      <circle cx="12" cy="14" r="2.4" />
+                      <path d="M4 23l6.5-6 5 4.5L21 16l7 7" />
+                      <path d="M20.5 7l1.6-3h0" />
+                    </svg>
+                  </span>
+                  <p class="dropzone-title"><strong>Tap to choose a photo</strong><span class="dropzone-or"> — or drag &amp; drop</span></p>
+                  <p class="dropzone-hint">JPG, PNG or HEIC &middot; up to 10&nbsp;MB</p>
+                </div>
+
+                <figure class="preview-wrap">
+                  <img id="preview-image" alt="Preview of your chosen photo" />
+                  <figcaption class="preview-note">Looking good! Tap again to choose a different photo.</figcaption>
+                </figure>
+              </div>
+
+              <ul class="photo-tips" aria-label="Photo tips">
+                <li><span aria-hidden="true">☀️</span> Natural light, no flash</li>
+                <li><span aria-hidden="true">👁️</span> Eye level, face visible</li>
+                <li><span aria-hidden="true">📐</span> Close up, not blurry</li>
+              </ul>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="order-number">Order number <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="order-number" name="order_number" required
+                         placeholder="e.g. #1234" autocomplete="off" spellcheck="false" />
+                </div>
+
+                <div class="field">
+                  <label for="pet-name">Pet&rsquo;s name <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="pet-name" name="pet_name" required
+                         placeholder="e.g. Biscuit" autocomplete="off" />
+                </div>
+
+                <div class="field">
+                  <label for="style-select">Portrait style <span class="req" aria-hidden="true">*</span></label>
+                  <div class="select-wrap">
+                    <select id="style-select" name="style" required>
+                      <option value="watercolor">Watercolor</option>
+                      <option value="cartoon">Cartoon</option>
+                      <option value="memorial">Memorial Classic</option>
+                    </select>
+                    <svg class="select-caret" viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M1 1.5l5 5 5-5" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="pet-breed">Breed <span class="optional">(optional)</span></label>
+                  <input type="text" id="pet-breed" name="pet_breed"
+                         placeholder="Optional — e.g. Golden Retriever" autocomplete="off" />
+                </div>
+
+                <div class="field field-full">
+                  <label for="message">Notes for the artist <span class="optional">(optional)</span></label>
+                  <textarea id="message" name="message" rows="3"
+                            placeholder="Anything we should know?"></textarea>
+                </div>
+              </div>
+
+              <button type="submit" id="submit-btn" class="submit-btn">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">Send my photo</span>
+                <span class="btn-label-uploading" aria-hidden="true">Sending&hellip;</span>
+              </button>
+
+              <p class="privacy-note">
+                Your photo is used only to create your portrait — never shared or
+                sold. Questions? Just reply to your order confirmation email.
+              </p>
+
+            </div><!-- /.form-fields -->
+
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+
+          </form>
+        </div>
+
+        <aside class="assurances" aria-label="Why customers love us">
+          <div class="assurance">
+            <span class="assurance-icon" aria-hidden="true">🎨</span>
+            <h3>Artist-finished</h3>
+            <p>Every portrait is reviewed and refined by a real artist before printing.</p>
+          </div>
+          <div class="assurance">
+            <span class="assurance-icon" aria-hidden="true">🖼️</span>
+            <h3>Gallery canvas</h3>
+            <p>Museum-grade canvas in 16&times;20 or 11&times;14, ready to hang.</p>
+          </div>
+          <div class="assurance">
+            <span class="assurance-icon" aria-hidden="true">💌</span>
+            <h3>Proof before print</h3>
+            <p>We email you a preview — nothing goes to print until you love it.</p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">Paw &amp; Palette Studio</p>
+      <p class="footer-note">Every pet deserves a portrait. <span aria-hidden="true">🐾</span></p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
